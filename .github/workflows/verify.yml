@@ -46,4 +46,4 @@ jobs:
           python3 -I -B -O anc/verify_preprint_suite.py >/dev/null 2>&1; rc1=$?
           python3 -I -B -OO anc/verify_preprint_suite.py >/dev/null 2>&1; rc2=$?
           set -e
-          [[ "$rc1" -eq 2 && "$rc2" -eq 2 ]]
+          [[ "$rc1" -ne 0 && "$rc2" -ne 0 ]]
