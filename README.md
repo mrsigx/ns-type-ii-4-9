@@ -1,5 +1,7 @@
 # Pressure-free and second-derivative-free non-axisymmetric Type-II Navier-Stokes exclusion at the 4/9 frontier
 
+[![Preprint Verification Suite](https://github.com/mrsigx/ns-type-ii-4-9/actions/workflows/verify.yml/badge.svg)](https://github.com/mrsigx/ns-type-ii-4-9/actions/workflows/verify.yml)
+
 **Brandon Hacker, Null Limit Co**  
 Public preprint, November 29, 2026. Version 1.0.0.
 
@@ -32,3 +34,8 @@ Brandon Hacker. *Pressure-free and second-derivative-free non-axisymmetric Type-
 Brandon Hacker personally funded this research for Null Limit Co and directed the testing and review. He used ChatGPT (OpenAI), Claude (Anthropic), and Gemini (Google) to help develop and check the mathematical arguments and code, and to prepare the manuscript.
 
 [Three-paper reading guide](https://nulllimit.co/publications/#fluid-preprints) · [Funded follow-up work](https://nulllimit.co/#consulting)
+
+## License
+
+- **Verification code (`anc/`, `.github/`):** Licensed under either [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT), at your option.
+- **Manuscript (`paper.tex`, `paper.pdf`):** Licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE-CC-BY-4.0).

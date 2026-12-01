@@ -1,0 +1,49 @@
+name: Preprint Verification Suite
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-suite:
+    name: Checksums, ZIP parity & numeric check suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numpy
+        run: python3 -m pip install --upgrade pip numpy
+      - name: Verify SHA256SUMS and archive byte parity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum -c SHA256SUMS
+          python3 -I -B - <<'PY'
+          import zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("paper-source.zip", "r") as zf:
+              assert zf.testzip() is None
+              for n in zf.namelist():
+                  if n.endswith("/"):
+                      continue
+                  if Path(n).is_file():
+                      assert Path(n).read_bytes() == zf.read(n), f"Mismatch on {n}"
+          print("Archive CRC and repo parity verified.")
+          PY
+      - name: Run verify_preprint_suite.py and -O/-OO refusal tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -B anc/verify_preprint_suite.py
+          set +e
+          python3 -I -B -O anc/verify_preprint_suite.py >/dev/null 2>&1; rc1=$?
+          python3 -I -B -OO anc/verify_preprint_suite.py >/dev/null 2>&1; rc2=$?
+          set -e
+          [[ "$rc1" -eq 2 && "$rc2" -eq 2 ]]
