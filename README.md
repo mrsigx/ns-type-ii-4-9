@@ -7,6 +7,8 @@ Public preprint, November 29, 2026. Version 1.0.0.
 
 [Read the paper (PDF)](paper.pdf) · [Download the source and checker (ZIP)](paper-source.zip) · [Null Limit publication](https://nulllimit.co/publications/ns-type-ii-4-9/)
 
+This research preprint excludes specified concentration scenarios under the stated hypotheses; it does not establish general three-dimensional Navier–Stokes regularity. The automated suite checks finite examples and identities; it does not verify the PDE compactness and limit arguments or replace independent mathematical review.
+
 ## Result
 
 Which bounds prevent cubic velocity concentration near an isolated candidate singularity? The paper treats suitable weak solutions of the unforced three-dimensional Navier–Stokes equations without assuming axisymmetry.
