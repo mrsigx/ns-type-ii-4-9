@@ -3,7 +3,7 @@
 [![Preprint Verification Suite](https://github.com/mrsigx/ns-type-ii-4-9/actions/workflows/verify.yml/badge.svg)](https://github.com/mrsigx/ns-type-ii-4-9/actions/workflows/verify.yml)
 
 **Brandon Hacker, Null Limit Co**  
-Public preprint, November 29, 2026. Version 1.0.0.
+Preprint, revised December 5, 2026. Version 1.0.1.
 
 [Read the paper (PDF)](paper.pdf) · [Download the source and checker (ZIP)](paper-source.zip) · [Null Limit publication](https://nulllimit.co/publications/ns-type-ii-4-9/)
 
@@ -29,7 +29,7 @@ Use assertions-enabled Python. The checker refuses -O and -OO. [File checksums](
 
 ## Citation
 
-Brandon Hacker. *Pressure-free and second-derivative-free non-axisymmetric Type-II Navier-Stokes exclusion at the 4/9 frontier*. Null Limit Co, 2026. Version 1.0.0. [Release record](https://github.com/mrsigx/ns-type-ii-4-9/releases/tag/v1.0.0).
+Brandon Hacker. *Pressure-free and second-derivative-free non-axisymmetric Type-II Navier-Stokes exclusion at the 4/9 frontier*. Null Limit Co, 2026. Version 1.0.1. [Releases](https://github.com/mrsigx/ns-type-ii-4-9/releases).
 
 ## Credits
 

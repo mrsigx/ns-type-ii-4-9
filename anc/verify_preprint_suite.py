@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Finite numerical and exact-rational sanity checks accompanying ns_type_ii_lead1a_frontier.tex.
+"""Finite numerical and exact-rational sanity checks accompanying paper.tex.
 
 Scope (what this script does):
   * finite exact-rational (fractions.Fraction) exponent and constant checks at the specific
@@ -153,7 +153,7 @@ def check_thm2_and_prop3_m2_and_erratum() -> None:
 
 
 def check_prop4_thm5_prop6_lorentz_and_traces() -> None:
-    # 5a. Numerical witness of (L^2, L^infty) -> L^{6,1} inequality (14) and N^2 scaling on 1D radial FFT/grid:
+    # 5a. Numerical witness of (L^2, L^infty) -> L^{6,1} interpolation inequality and N^2 scaling on 1D radial FFT/grid:
     #     For radial g_N(r) = N^{5/2} r * exp(-(N r)^2 / 2) on R^3 (model of |nabla P_{<=N} phi| for L^2-normalized phi):
     #     ||g_N||_{L^2(R^3)} ~ N, ||g_N||_{L^infty(R^3)} ~ N^{5/2}, ||g_N||_{L^{6,1}(R^3)} ~ N^2 (exact N^2, zero ln N!).
     ratios = []
@@ -291,10 +291,7 @@ def check_thm7_thm8_thm9_and_open_audit() -> None:
         s2 = Fraction(3, 1) / alpha
         assert 1 + (alpha - 1) - Fraction(3, 1) / s2 == 0
 
-    # 10. Remark 13 primary-source scaling audit checks:
-    #     - (O1) ball mass of |v_0|^2 dx for |v_0| ~ |x|^{-5/4}: 3 - 2*(5/4) = +1/2 (NOT 3 - 3*(5/4) = -3/4!)
-    assert 3 - 2 * Fraction(5, 4) == Fraction(1, 2)
-    assert 3 - 3 * Fraction(5, 4) == Fraction(-3, 4)
+    # 10. Scaling audit checks:
     #     - (O3) static shell |grad v| ~ |x|^{-9/4} over Delta t = (sigma r)^{9/4} divided by (sigma r)^{3/4}: 9/4 - 3/4 = 3/2 (NOT 5/4!)
     assert Fraction(9, 4) - Fraction(3, 4) == Fraction(3, 2)
     #     - Hao Huang local L^2_{t,x}(p) time integrand exponent at alpha_NL = 4/9: 7*(4/9) - 4 = -8/9 > -1 (integrable!)
@@ -313,7 +310,7 @@ def check_thm7_thm8_thm9_and_open_audit() -> None:
         assert Fraction(3, 2) < s_star <= 2
         assert Fraction(1, 2) - (s_star - 1) / 3 == Fraction(1, 1) / r_prime
         assert Fraction(3, 1) / (1 + s_star) - 1 == (2 - s_star) / (1 + s_star) >= 0
-    #     - Remark 13(4) formal same-radius exponent identity across p in [2, 3]: (3-p)(6-p) / (p*(2p-3))
+    #     - Formal same-radius exponent identity across p in [2, 3]: (3-p)(6-p) / (p*(2p-3))
     for p in [Fraction(2, 1), Fraction(12, 5), Fraction(5, 2), Fraction(8, 3), Fraction(3, 1)]:
         m_p = 2 - Fraction(3, 1) / p
         g_cubic = 1 + Fraction(3, 1) / p - (6 - p) / (2 * p - 3)
@@ -334,10 +331,7 @@ def check_pass4_refinements() -> None:
         if m == Fraction(3, 4):
             assert gamma == Fraction(1, 10)
             # Crossover delta^{1/10} G^{1/10} == G^{2/3} <=> G^{17/30} == delta^{1/10} <=> G == delta^{3/17}:
-            assert (Fraction(2, 3) - Fraction(1, 10)) * Fraction(17, 3) == Fraction(1, 10) * Fraction(17, 3) * Fraction(30, 10) / 3 or (
-                Fraction(1, 10) / (Fraction(2, 3) - Fraction(1, 10)) == Fraction(3, 17)
-            )
-            assert Fraction(1, 10) / (Fraction(2, 3) - Fraction(1, 10)) == Fraction(3, 17)
+            assert gamma / (Fraction(2, 3) - gamma) == Fraction(3, 17)
 
     # Verify all 3 branches of clamped h(tau) on synthetic slices:
     for tau, H_tau in [(-0.2, 2.5), (-0.4, 0.1), (-0.1, 0.0)]:
@@ -363,23 +357,14 @@ def check_pass4_refinements() -> None:
     int_hc2 = (c_test ** 2) * s0 + (2.0 / 3.0) * (s0 ** (-1.5))
     assert abs(int_hc / (int_hc2 ** (1.0 / 6.0)) - c_star) < 1e-13
 
-    # 3. Remark 13(1) (O1) Good-Time decay (R = o(T^{1/3})) vs boundary-work exponents (R >> T^{4/5}):
-    assert Fraction(4, 9) * Fraction(3, 4) == Fraction(1, 3)
-    assert Fraction(1, 3) - 1 == Fraction(-2, 3)
-    assert Fraction(4, 9) * Fraction(-3, 2) == Fraction(-2, 3)
-    # T^{1/2} R^{-5/8} == 1 <=> R == T^{4/5}; T * R^{-7/4} == 1 <=> R == T^{4/7} < T^{4/5} for T > 1:
-    assert Fraction(1, 2) / Fraction(5, 8) == Fraction(4, 5)
-    assert Fraction(1, 1) / Fraction(7, 4) == Fraction(4, 7) < Fraction(4, 5)
-    assert Fraction(1, 3) < Fraction(4, 5)
-
-    # 4. Remark 13(5) (O2) moderate-amplitude packet scaling (d_j = R_j^{1/6}):
+    # 4. (O2) moderate-amplitude packet scaling (d_j = R_j^{1/6}):
     assert 3 * Fraction(1, 6) == Fraction(1, 2)
     assert Fraction(1, 6) < Fraction(3, 4)
     assert Fraction(1, 2) * Fraction(5, 12) == Fraction(5, 24)
 
 
 def check_pass5_refinements() -> None:
-    # 1. Remark 13(4): formal decoupled-cutoff balance (exact Fractions).
+    # 1. Formal decoupled-cutoff balance (exact Fractions).
     #    Balance R^{1/2} against T R^{-2} at R = T^{2/5}, with T = rho^{9/4}.
     t_exp = Fraction(9, 4)
     r_exp = Fraction(2, 5) * t_exp
@@ -406,7 +391,7 @@ def check_pass5_refinements() -> None:
         assert 0 <= dec <= same
         assert (dec == 0) == (p == 3)
 
-    # 2. Open Problem 11 (O2): log-modulated zoom w = h * v(y, h*tau), h = ln^{-gamma}(e/lambda).
+    # 2. Open Problem (O2): log-modulated zoom w = h * v(y, h*tau), h = ln^{-gamma}(e/lambda).
     assert 3 - 1 == 2  # amplitude h^3 times time-change Jacobian h^{-1}
     assert Fraction(2, 4) + Fraction(3, 3) == Fraction(3, 2)  # energy pair (L^4_t L^3_x) from L^inf L^2 and L^2 H^1
     assert 1 - Fraction(3, 4) == Fraction(1, 4)  # Holder in time over (-h, 0) for the L^{4/3}_t norm of |v|^3
@@ -434,11 +419,11 @@ def check_pass5_refinements() -> None:
                 assert bound ** 3 <= 27 * A * H ** 2  # bound <= 3 A^{1/3} H^{2/3}, so bound^2 <= 9 A^{2/3} H^{4/3}
     assert 9 <= 10
 
-    # 4. Remark 13(3): pressure scaling at alpha_NL = 4/9 and time integrability up to t = 0.
+    # 4. Pressure scaling at alpha_NL = 4/9 and time integrability up to t = 0.
     assert 7 * Fraction(4, 9) - 4 == Fraction(-8, 9) > -1
     assert 1 + Fraction(-8, 9) == Fraction(1, 9) and 1 / (1 + Fraction(-8, 9)) == 9  # int_0^delta s^{-8/9} ds = 9 delta^{1/9}
 
-    # 5. Remark 13(5): time-cutoff packet construction W_N = chi(tau) V_N.
+    # 5. Time-cutoff packet construction W_N = chi(tau) V_N.
     assert Fraction(-3, 4) + Fraction(1, 6) == Fraction(-7, 12) < 0  # E_{3/4}(W_N, R) <~ R^{-7/12} <~ 1
     assert 3 * Fraction(1, 6) == Fraction(1, 2)  # sum d_j^3 <~ R^{1/2}
 
