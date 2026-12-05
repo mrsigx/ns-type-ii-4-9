@@ -21,9 +21,12 @@ def verify_archive(archive: Path, root: Path) -> int:
             relative = PurePosixPath(name)
             if not name or relative.is_absolute() or ".." in relative.parts or "\\" in name:
                 raise ValueError(f"Unsafe ZIP member: {name}")
-            if name in seen:
+            canonical = relative.as_posix()
+            if canonical != name:
+                raise ValueError(f"Noncanonical ZIP member path: {name}")
+            if canonical in seen:
                 raise ValueError(f"Duplicate ZIP member: {name}")
-            seen.add(name)
+            seen.add(canonical)
             target = root.joinpath(*relative.parts)
             try:
                 target.resolve().relative_to(root)
@@ -69,7 +72,20 @@ def self_test() -> None:
         (root / "paper.tex").write_text("paper", encoding="utf-8")
         if verify_archive(archive, root) != 2:
             raise AssertionError("A matching two-file archive must pass")
-    print("Archive parity controls passed: missing, changed, and matching files.")
+
+        alias_archive = base / "alias.zip"
+        with zipfile.ZipFile(alias_archive, "w") as zf:
+            zf.writestr("anc/check.py", "check")
+            zf.writestr("anc//check.py", "check")
+        try:
+            verify_archive(alias_archive, root)
+        except ValueError as exc:
+            if "Noncanonical ZIP member path" not in str(exc):
+                raise
+        else:
+            raise AssertionError("A normalized path alias must fail parity")
+
+    print("Archive parity controls passed: missing, changed, matching, and noncanonical-path files.")
 
 
 def main() -> None:
